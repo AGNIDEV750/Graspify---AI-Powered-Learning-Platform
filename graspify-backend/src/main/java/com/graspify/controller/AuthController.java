@@ -122,6 +122,8 @@ public class AuthController {
                 "name", user.getName(),
                 "email", user.getEmail(),
                 "avatarUrl", user.getAvatarUrl(),
+                "education", user.getEducation(),
+                "birthDate", user.getBirthDate(),
                 "createdAt", user.getCreatedAt()
             ));
         } catch (Exception e) {
@@ -131,19 +133,26 @@ public class AuthController {
     }
 
     @PutMapping("/profile")
-    public ResponseEntity<?> updateProfile(
-            @RequestHeader("Authorization") String authHeader,
-            @RequestBody Map<String, String> body) {
+    public ResponseEntity<?> updateProfile(@RequestBody Map<String, String> body) {
         try {
-            String email = authService.getEmailFromToken(authHeader.substring(7));
+            String email = body.get("email");
             String name = body.get("name");
             String avatarUrl = body.get("avatarUrl");
+            String education = body.get("education");
+            String birthDate = body.get("birthDate");
             
-            var user = authService.updateUserProfile(email, name, avatarUrl);
+            if (email == null || email.isEmpty()) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error", "Email is required"));
+            }
+            
+            var user = authService.updateUserProfile(email, name, avatarUrl, education, birthDate);
             return ResponseEntity.ok(Map.of(
                 "name", user.getName(),
                 "email", user.getEmail(),
-                "avatarUrl", user.getAvatarUrl()
+                "avatarUrl", user.getAvatarUrl(),
+                "education", user.getEducation(),
+                "birthDate", user.getBirthDate()
             ));
         } catch (Exception e) {
             return ResponseEntity.internalServerError()
@@ -163,7 +172,7 @@ public class AuthController {
             String base64 = java.util.Base64.getEncoder().encodeToString(bytes);
             String dataUrl = "data:" + file.getContentType() + ";base64," + base64;
             
-            var user = authService.updateUserProfile(email, null, dataUrl);
+            var user = authService.updateUserProfile(email, null, dataUrl, null, null);
             return ResponseEntity.ok(Map.of(
                 "avatarUrl", user.getAvatarUrl()
             ));

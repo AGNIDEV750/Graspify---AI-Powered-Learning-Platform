@@ -94,7 +94,7 @@ public class AuthService {
         return jwtService.extractEmail(token);
     }
 
-    public User updateUserProfile(String email, String name, String avatarUrl) {
+    public User updateUserProfile(String email, String name, String avatarUrl, String education, String birthDate) {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
         
@@ -103,6 +103,12 @@ public class AuthService {
         }
         if (avatarUrl != null && !avatarUrl.isEmpty()) {
             user.setAvatarUrl(avatarUrl);
+        }
+        if (education != null && !education.isEmpty()) {
+            user.setEducation(education);
+        }
+        if (birthDate != null && !birthDate.isEmpty()) {
+            user.setBirthDate(birthDate);
         }
         
         return userRepository.save(user);

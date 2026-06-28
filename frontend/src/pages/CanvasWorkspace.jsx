@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import usePanelStore from '../store/panelStore'
+import useAuthStore from '../store/authStore'
 import PanelContainer from '../components/panels/PanelContainer'
 import YoutubePanel from '../components/panels/YoutubePanel'
 import NotesPanel from '../components/panels/NotesPanel'
@@ -12,6 +13,7 @@ import { useAutoSave } from '../hooks/useAutoSave'
 function CanvasWorkspace() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const { user } = useAuthStore()
   const { panels, fetchPanels, addPanel, updatePanel, deletePanel, clearPanels } = usePanelStore()
 
   const [highlightPopup, setHighlightPopup] = useState(null)
@@ -82,13 +84,27 @@ function CanvasWorkspace() {
 
     try {
       const token = JSON.parse(localStorage.getItem('auth-storage'))?.state?.token
+      const userName = user?.name || 'User'
+      const userEducation = user?.education || ''
+      const userBirthDate = user?.birthDate || ''
+      
+      const userProfile = {
+        name: userName,
+        education: userEducation,
+        birthDate: userBirthDate
+      }
+      
       const res = await fetch('http://localhost:8080/api/ai/ask', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`
         },
-        body: JSON.stringify({ question: `Explain this: "${text}"`, context: '' })
+        body: JSON.stringify({ 
+          question: `Explain this: "${text}"`, 
+          context: '',
+          userProfile: userProfile
+        })
       })
       const data = await res.json()
       setHighlightAnswer(data.answer || 'No response')

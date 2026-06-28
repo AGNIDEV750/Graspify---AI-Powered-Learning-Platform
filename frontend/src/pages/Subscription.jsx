@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import './Subscription.css'
 
 function Subscription() {
-  const { user, subscription, fetchSubscription } = useAuthStore()
+  const { user, subscription, fetchSubscription, getCanvasLimit } = useAuthStore()
   const navigate = useNavigate()
   const [loading, setLoading] = useState(true)
   const [plans, setPlans] = useState(null)
@@ -148,7 +148,7 @@ function Subscription() {
                 className="plan-btn" 
                 onClick={() => handleUpgrade(plan.type)}
               >
-                {plan.price === 0 ? 'Downgrade' : 'Upgrade'}
+                Upgrade
               </button>
             )}
           </div>
@@ -158,9 +158,37 @@ function Subscription() {
       {user?.name === 'Guest' && (
         <div className="guest-info">
           <h3>Guest Limitations</h3>
-          <p>Guest users can create up to 2 canvases. Sign up for a Silver account to unlock 15 canvases!</p>
+          <p>Guest users can create up to {getCanvasLimit()} canvases. Sign up for a Silver account to unlock 15 canvases!</p>
         </div>
       )}
+
+      {user?.name !== 'Guest' && (
+        <div className="guest-info">
+          <h3>Your Current Plan: {subscription}</h3>
+          <p>You can create up to {getCanvasLimit()} canvases with your current plan.</p>
+        </div>
+      )}
+
+      <div className="features-description">
+        <h3>Why Upgrade?</h3>
+        <div className="features-grid">
+          <div className="feature-item">
+            <span className="feature-icon-large">🎨</span>
+            <h4>More Canvases</h4>
+            <p>Create unlimited study spaces for different subjects and topics</p>
+          </div>
+          <div className="feature-item">
+            <span className="feature-icon-large">🤖</span>
+            <h4>Faster AI</h4>
+            <p>Get instant AI-powered explanations and study assistance at lightning speed</p>
+          </div>
+          <div className="feature-item">
+            <span className="feature-icon-large">📚</span>
+            <h4>Premium Features</h4>
+            <p>Unlock advanced study tools, analytics, and collaboration features</p>
+          </div>
+        </div>
+      </div>
 
       <button className="exit-btn" onClick={() => navigate('/dashboard')}>
         ← Back to Dashboard

@@ -54,41 +54,42 @@ function SignUp() {
         <div key={i} style={{ position:'absolute', top:p.top, left:p.left, width:p.size, height:p.size, borderRadius:'50%', background:'#F5C842', opacity:0.3, animation:`particleFloat linear ${p.dur} ${p.delay} infinite` }}/>
       ))}
 
-      <div style={{ width:'100%', maxWidth:'400px', animation:'fadeInUp 0.5s ease both', position:'relative', zIndex:2 }}>
-        <button 
-          onClick={() => navigate('/')}
-          style={{ 
-            position: 'absolute', 
-            top: '-60px', 
-            left: '0', 
-            background: 'transparent', 
-            border: '1.5px solid #E8E0C8', 
-            borderRadius: '10px', 
-            padding: '10px 16px', 
-            fontSize: '14px', 
-            fontWeight: '600', 
-            color: '#7A7560', 
-            cursor: 'pointer',
-            transition: 'all 0.2s',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px'
-          }}
-          onMouseEnter={(e) => {
-            e.target.style.background = '#F5F0DC'
-            e.target.style.borderColor = '#D8D0B8'
-            e.target.style.color = '#2C2A1E'
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.background = 'transparent'
-            e.target.style.borderColor = '#E8E0C8'
-            e.target.style.color = '#7A7560'
-          }}
-        >
-          ← Back
-        </button>
+      <button 
+        onClick={() => navigate('/')}
+        style={{ 
+          position: 'fixed', 
+          top: '20px', 
+          left: '20px', 
+          background: 'transparent', 
+          border: '1.5px solid #E8E0C8', 
+          borderRadius: '10px', 
+          padding: '10px 16px', 
+          fontSize: '14px', 
+          fontWeight: '600', 
+          color: '#7A7560', 
+          cursor: 'pointer',
+          transition: 'all 0.2s',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '6px',
+          zIndex: 100
+        }}
+        onMouseEnter={(e) => {
+          e.target.style.background = '#F5F0DC'
+          e.target.style.borderColor = '#D8D0B8'
+          e.target.style.color = '#2C2A1E'
+        }}
+        onMouseLeave={(e) => {
+          e.target.style.background = 'transparent'
+          e.target.style.borderColor = '#E8E0C8'
+          e.target.style.color = '#7A7560'
+        }}
+      >
+        ← Back
+      </button>
 
-        <div style={{ textAlign:'center', marginBottom:'32px' }}>
+      <div style={{ width:'100%', maxWidth:'400px', animation:'fadeInUp 0.5s ease both', position:'relative', zIndex:2 }}>
+        <div style={{ textAlign:'center', marginBottom:'32px', marginTop: '50px' }}>
           <div style={{ width:'56px', height:'56px', background:'#F5C842', borderRadius:'14px', display:'flex', alignItems:'center', justifyContent:'center', fontWeight:'800', color:'#2C2A1E', fontSize:'24px', margin:'0 auto 20px' }}>G</div>
           <h1 style={{ fontSize:'28px', fontWeight:'800', color:'#2C2A1E', margin:'0 0 8px' }}>Create your account</h1>
           <p style={{ fontSize:'14px', color:'#7A7560', margin:0 }}>Start your smarter study journey today</p>

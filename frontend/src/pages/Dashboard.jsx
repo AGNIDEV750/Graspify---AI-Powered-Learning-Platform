@@ -4,7 +4,7 @@ import useCanvasStore from '../store/canvasStore'
 import { useNavigate, useLocation } from 'react-router-dom'
 
 function Dashboard() {
-  const { logout, user, isGuestLimitReached, getGuestRemainingTime, getGuestRemainingActions, incrementGuestAction, checkCanvasLimit, canvasLimit, currentCanvasCount } = useAuthStore()
+  const { logout, user, isGuestLimitReached, getGuestRemainingTime, getGuestRemainingActions, incrementGuestAction, getCanvasLimit, GUEST_CANVAS_LIMIT } = useAuthStore()
   const {
     canvases,
     deletedCanvases,
@@ -28,8 +28,6 @@ function Dashboard() {
   const [searchQuery, setSearchQuery] = useState('')
   const [showLimitModal, setShowLimitModal] = useState(false)
   const [guestWarningShown, setGuestWarningShown] = useState(false)
-  const [showSubscriptionModal, setShowSubscriptionModal] = useState(false)
-  const [limitInfo, setLimitInfo] = useState(null)
   const [showOnboarding, setShowOnboarding] = useState(false)
 
   const filteredCanvases = canvases.filter(c =>
@@ -40,7 +38,6 @@ function Dashboard() {
   useEffect(() => {
     fetchCanvases()
     fetchDeletedCanvases()
-    checkCanvasLimit()
     
     // Show onboarding logic:
     // - For registered users: show only once (based on localStorage)
@@ -441,6 +438,7 @@ function Dashboard() {
           <div style={{ fontSize: '13px', color: '#7A7560', marginBottom: '12px' }}>
             <div>⏱️ Time left: {formatTime(getGuestRemainingTime())} (1 hour session)</div>
             <div>📝 Actions left: {getGuestRemainingActions()}</div>
+            <div>🎨 Canvas limit: {GUEST_CANVAS_LIMIT} canvases</div>
           </div>
           <button 
             onClick={() => navigate('/signup')} 
@@ -486,7 +484,7 @@ function Dashboard() {
                 <div style={{ fontSize: '13px', color: '#7A7560', lineHeight: 1.8 }}>
                   • Click <strong>"+ New canvas"</strong> to create<br/>
                   • Add panels for notes, videos, PDFs<br/>
-                  • Ask AI questions about your content
+                  • <strong>🤖 AI-Powered Learning:</strong> Highlight any text in your notes or videos and ask AI questions instantly. Get explanations, summaries, and study help powered by advanced AI to understand concepts faster
                 </div>
               </div>
             </div>

@@ -5,7 +5,7 @@ function UserProfile() {
   const { user, token, logout } = useAuthStore()
   const [isOpen, setIsOpen] = useState(false)
   const [isEditing, setIsEditing] = useState(false)
-  const [profile, setProfile] = useState({ name: '', avatarUrl: '' })
+  const [profile, setProfile] = useState({ name: '', avatarUrl: '', education: '', birthDate: '' })
   const [loading, setLoading] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState('')
@@ -23,7 +23,12 @@ function UserProfile() {
       })
       const data = await res.json()
       if (data.name) {
-        setProfile({ name: data.name, avatarUrl: data.avatarUrl || '' })
+        setProfile({ 
+          name: data.name, 
+          avatarUrl: data.avatarUrl || '',
+          education: data.education || '',
+          birthDate: data.birthDate || ''
+        })
       }
     } catch (err) {
       console.error('Failed to fetch profile:', err)
@@ -72,23 +77,49 @@ function UserProfile() {
     setLoading(true)
     setError('')
     try {
+      console.log('User object:', user)
+      console.log('Profile data:', profile)
+      
       const res = await fetch('http://localhost:8080/api/auth/profile', {
         method: 'PUT',
         headers: { 
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
+          'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ name: profile.name, avatarUrl: profile.avatarUrl })
+        body: JSON.stringify({ 
+          name: profile.name, 
+          avatarUrl: profile.avatarUrl,
+          education: profile.education,
+          birthDate: profile.birthDate,
+          email: user?.email
+        })
       })
+      
+      console.log('Response status:', res.status)
+      
+      if (!res.ok) {
+        const errorText = await res.text()
+        console.error('Error response:', errorText)
+        setError(`Server error (${res.status}): ${errorText || 'Forbidden'}`)
+        return
+      }
+      
       const data = await res.json()
+      console.log('Response data:', data)
+      
       if (data.name) {
-        setProfile({ name: data.name, avatarUrl: data.avatarUrl || '' })
+        setProfile({ 
+          name: data.name, 
+          avatarUrl: data.avatarUrl || '',
+          education: data.education || '',
+          birthDate: data.birthDate || ''
+        })
         setIsEditing(false)
       } else {
         setError(data.error || 'Failed to update profile')
       }
     } catch (err) {
-      setError('Failed to update profile')
+      console.error('Profile update error:', err)
+      setError('Failed to update profile: ' + err.message)
     } finally {
       setLoading(false)
     }
@@ -247,6 +278,49 @@ function UserProfile() {
                     type="text"
                     value={profile.name}
                     onChange={(e) => setProfile({ ...profile, name: e.target.value })}
+                    style={{
+                      width: '100%',
+                      padding: '8px 12px',
+                      border: '1.5px solid #E8E0C8',
+                      borderRadius: '8px',
+                      fontSize: '13px',
+                      outline: 'none',
+                      boxSizing: 'border-box',
+                      fontFamily: 'inherit'
+                    }}
+                  />
+                </div>
+
+                <div style={{ marginBottom: '12px' }}>
+                  <label style={{ fontSize: '12px', color: '#7A7560', marginBottom: '4px', display: 'block' }}>
+                    Education
+                  </label>
+                  <input
+                    type="text"
+                    value={profile.education}
+                    onChange={(e) => setProfile({ ...profile, education: e.target.value })}
+                    placeholder="e.g., Computer Science, Engineering"
+                    style={{
+                      width: '100%',
+                      padding: '8px 12px',
+                      border: '1.5px solid #E8E0C8',
+                      borderRadius: '8px',
+                      fontSize: '13px',
+                      outline: 'none',
+                      boxSizing: 'border-box',
+                      fontFamily: 'inherit'
+                    }}
+                  />
+                </div>
+
+                <div style={{ marginBottom: '12px' }}>
+                  <label style={{ fontSize: '12px', color: '#7A7560', marginBottom: '4px', display: 'block' }}>
+                    Birth Date
+                  </label>
+                  <input
+                    type="date"
+                    value={profile.birthDate}
+                    onChange={(e) => setProfile({ ...profile, birthDate: e.target.value })}
                     style={{
                       width: '100%',
                       padding: '8px 12px',

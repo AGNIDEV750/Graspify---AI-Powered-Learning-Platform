@@ -28,6 +28,11 @@ public class User {
     @Column(name = "avatar_url")
     private String avatarUrl;
 
+    private String education;
+
+    @Column(name = "birth_date")
+    private String birthDate;
+
     @Column(name = "user_pass")
     private String userPass;
 

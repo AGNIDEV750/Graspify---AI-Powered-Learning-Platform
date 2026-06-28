@@ -4,6 +4,7 @@ import LoginForm from './pages/LoginForm'
 import SignUp from './pages/SignUp'
 import Dashboard from './pages/Dashboard'
 import CanvasWorkspace from './pages/CanvasWorkspace'
+import Subscription from './pages/Subscription'
 import useAuthStore from './store/authStore'
 import Tracker from './pages/Tracker'
 import StudyTimer from './components/StudyTimer'
@@ -35,6 +36,9 @@ function App() {
         } />
         <Route path="/tracker" element={
           token ? <Tracker /> : <Navigate to="/" />
+        } />
+        <Route path="/subscription" element={
+          token ? <Subscription /> : <Navigate to="/" />
         } />
       </Routes>
       <StudyTimer />

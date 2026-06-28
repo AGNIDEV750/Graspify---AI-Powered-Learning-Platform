@@ -7,10 +7,13 @@ const useAuthStore = create(
       token: null,
       user: null,
       loading: false,
+      subscription: 'FREE',
       guestSessionStart: null,
       guestActionCount: 0,
       GUEST_TIME_LIMIT: 60 * 60 * 1000, // 60 minutes (1 hour) in milliseconds
       GUEST_ACTION_LIMIT: 10, // 10 actions
+      GUEST_CANVAS_LIMIT: 2, // 2 canvases for guest
+      FREE_CANVAS_LIMIT: 5, // 5 canvases for free users
 
       setToken: (token, user = null) => {
         set({ token, user })
@@ -144,6 +147,27 @@ const useAuthStore = create(
 
       logout: () => {
         set({ token: null, user: null })
+      },
+
+      getCanvasLimit: () => {
+        const state = get()
+        if (state.user?.name === 'Guest') return state.GUEST_CANVAS_LIMIT
+        return state.FREE_CANVAS_LIMIT
+      },
+
+      fetchSubscription: async () => {
+        try {
+          const token = localStorage.getItem('token')
+          const res = await fetch('http://localhost:8080/api/subscription/current', {
+            headers: { Authorization: `Bearer ${token}` }
+          })
+          if (res.ok) {
+            const data = await res.json()
+            set({ subscription: data.subscriptionType || 'FREE' })
+          }
+        } catch (err) {
+          console.error('Failed to fetch subscription:', err)
+        }
       },
     }),
     {
